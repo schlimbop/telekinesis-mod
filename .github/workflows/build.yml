@@ -1,7 +1,7 @@
 name: Compile Telekinesis Combat
 on: [push, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   windows:
     runs-on: windows-2022
@@ -34,3 +34,14 @@ jobs:
           path: |
             TelekinesisCombat/dist/TelekinesisCombat-0.4.0.zip
             TelekinesisCombat/build/Release/TelekinesisCombat.pdb
+      - name: Publish built zip to the build-output branch
+        shell: pwsh
+        working-directory: .
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          Copy-Item TelekinesisCombat/dist/*.zip out/
+          Set-Location out
+          git init -q -b build-output
+          git -c user.name=build -c user.email=build@users.noreply.github.com add -A
+          git -c user.name=build -c user.email=build@users.noreply.github.com commit -q -m "Build ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" build-output
