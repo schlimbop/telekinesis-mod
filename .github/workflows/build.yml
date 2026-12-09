@@ -13,7 +13,7 @@ jobs:
       - name: Extract source project
         shell: pwsh
         working-directory: .
-        run: Expand-Archive -LiteralPath TelekinesisCombat-0.1.0-source.zip -DestinationPath .
+        run: Expand-Archive -LiteralPath TelekinesisCombat-0.4.0-source.zip -DestinationPath .
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -30,7 +30,7 @@ jobs:
         run: python tools/package.py --dll build/Release/TelekinesisCombat.dll
       - uses: actions/upload-artifact@v4
         with:
-          name: TelekinesisCombat-0.1.0
+          name: TelekinesisCombat-0.4.0
           path: |
-            TelekinesisCombat/dist/TelekinesisCombat-0.1.0.zip
+            TelekinesisCombat/dist/TelekinesisCombat-0.4.0.zip
             TelekinesisCombat/build/Release/TelekinesisCombat.pdb
